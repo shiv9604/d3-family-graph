@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, ElementRef, Input, NgZone, OnChanges, SimpleChanges, ViewChild, ViewEncapsulation } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, NgZone, OnChanges, OnDestroy, SimpleChanges, ViewChild, ViewEncapsulation } from '@angular/core';
 import { FamilyLink, FamilyNode, Filters } from '../../models/family.models';
 import * as d3 from 'd3';
 import { FamilyGraphService } from '../../services/family-graph/family-graph.service';
@@ -11,7 +11,7 @@ import { FamilyGraphService } from '../../services/family-graph/family-graph.ser
   templateUrl: './family-graph.component.html',
   styleUrl: './family-graph.component.scss',
 })
-export class FamilyGraphComponent implements AfterViewInit, OnChanges {
+export class FamilyGraphComponent implements AfterViewInit, OnChanges,OnDestroy {
   @ViewChild('svgEl') svgEl!: ElementRef<HTMLElement>;
   @ViewChild('containerEl') containerEl!: ElementRef<HTMLElement>;
 
@@ -28,8 +28,10 @@ export class FamilyGraphComponent implements AfterViewInit, OnChanges {
   private activeFilters: Filters = { genders: [], cities: [], aliveFilter: 'all' };
   private expandedSet = new Set<string>();
   public selectedNode: FamilyNode | null = null;
+  private redrawTimeout: any = null;
 
   constructor(private zone: NgZone, private familyGraphService: FamilyGraphService) { }
+
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['nodes'] && this.nodes.length > 0 && this.svgReady) {
       this.expandedSet = this.familyGraphService.buildInitialExpanded(this.nodes);
@@ -106,7 +108,7 @@ export class FamilyGraphComponent implements AfterViewInit, OnChanges {
     });
   }
 
-  private redraw(): void {
+  private redraw(reason: 'expand' | 'filter' = 'expand'): void {
     const nodeById = new Map(this.nodes.map(node => [node.id, node]));
     const visibleIds = this.familyGraphService.getVisibleNodeIds(
       this.nodes,
@@ -132,6 +134,9 @@ export class FamilyGraphComponent implements AfterViewInit, OnChanges {
     this.zone.runOutsideAngular(() => {
       this.sim.nodes(nodesToDraw);
       (this.sim.force('link') as any).links(linksToDraw);
+
+      const alpha = reason === 'filter' ? 0.1 : 0.4;
+      this.sim.alpha(alpha).restart();
       this.sim.alpha(0.4).restart();
 
       this.sim.on('tick', () => {
@@ -259,7 +264,7 @@ export class FamilyGraphComponent implements AfterViewInit, OnChanges {
       }
     }
 
-    this.redraw();
+    this.redraw('expand');
     this.applyHighlights();
   }
 
@@ -270,7 +275,8 @@ export class FamilyGraphComponent implements AfterViewInit, OnChanges {
 
   public onFiltersChanged(filters: Filters): void {
     this.activeFilters = filters;
-    this.redraw();
+    if (this.redrawTimeout) clearTimeout(this.redrawTimeout);
+    this.redrawTimeout = setTimeout(() => this.redraw(), 150);
   }
 
   private applyHighlights(): void {
@@ -309,5 +315,10 @@ export class FamilyGraphComponent implements AfterViewInit, OnChanges {
         if (descendants.has(node.id)) return 'url(#glow)';
         return null;
       });
+  }
+
+    ngOnDestroy(): void {
+      this.sim?.stop();
+      if (this.redrawTimeout) clearTimeout(this.redrawTimeout);
   }
 }
