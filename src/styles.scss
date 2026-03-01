@@ -1,1 +1,28 @@
 /* You can add global styles to this file, and also import other style files */
+@import "./styles/node-shapes.scss";
+
+.male {
+  @include circle-node(#3b82f6);
+}
+.male.deceased {
+  @include circle-node(#3b82f6);
+  @include deceased-node();
+}
+
+.female {
+  @include rect-node(#ec4899);
+}
+
+.female.deceased {
+  @include rect-node(#ec4899);
+  @include deceased-node();
+}
+
+.family-root {
+  @include diamond-node(#7c3aed);
+}
+
+.deceased {
+  @include circle-node(#3b82f6);
+  @include deceased-node();
+}

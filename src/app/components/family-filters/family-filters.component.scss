@@ -1,0 +1,30 @@
+@import "../../../styles/node-shapes.scss";
+
+.filters {
+  padding: 12px;
+
+  & > * {
+    margin-bottom: 12px;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+}
+button {
+  margin: 2px;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+small {
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+div {
+  font-size: 12px;
+  line-height: 1.8;
+}

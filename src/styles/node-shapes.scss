@@ -1,0 +1,40 @@
+
+@mixin circle-node($bg-color, $opacity: 1) {
+  background-color: $bg-color;
+  fill: $bg-color;
+  opacity: $opacity;
+  stroke-width: 1.5;
+  stroke: #374151;
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+@mixin rect-node($bg-color, $opacity: 1) {
+  background-color: $bg-color;
+  fill: $bg-color;
+  opacity: $opacity;
+  stroke-width: 1.5;
+  stroke: #374151;
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+@mixin diamond-node($bg-color) {
+  background-color: $bg-color;
+  fill: $bg-color;
+  stroke-width: 2;
+  stroke: #a78bfa;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+}
+
+@mixin deceased-node() {
+  opacity: 0.35;
+  stroke-dasharray: 4, 2;
+}

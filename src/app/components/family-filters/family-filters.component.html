@@ -1,0 +1,43 @@
+<div class="filters">
+
+  <div class="header">
+    <b>Filters</b>
+    <button (click)="clearAllFilters()">Clear</button>
+  </div>
+
+  <div class="genders">
+    <small>Gender</small><br />
+    <button *ngFor="let g of genderOptions" [style.background]="selectedGenders.includes(g) ? '#3b4fd4' : ''"
+      [style.color]="selectedGenders.includes(g) ? '#fff' : ''" (click)="toggleGender(g)">
+      {{ g === 'M' ? 'Male' : 'Female' }}
+    </button>
+  </div>
+
+  <div class="cities">
+    <small>City</small><br />
+    <button *ngFor="let c of cityOptions" [style.background]="selectedCities.includes(c) ? '#3b4fd4' : ''"
+      [style.color]="selectedCities.includes(c) ? '#fff' : ''" (click)="toggleCity(c)">
+      {{ c }}
+    </button>
+  </div>
+
+  <div class="alive-status">
+    <small>Status</small><br />
+    <button [style.background]="aliveFilter === 'all' ? '#3b4fd4' : ''"
+      [style.color]="aliveFilter === 'all' ? '#fff' : ''" (click)="setAliveFilter('all')">All</button>
+    <button [style.background]="aliveFilter === 'alive' ? '#3b4fd4' : ''"
+      [style.color]="aliveFilter === 'alive' ? '#fff' : ''" (click)="setAliveFilter('alive')">Alive</button>
+    <button [style.background]="aliveFilter === 'deceased' ? '#3b4fd4' : ''"
+      [style.color]="aliveFilter === 'deceased' ? '#fff' : ''" (click)="setAliveFilter('deceased')">Deceased</button>
+  </div>
+
+  <div class="legends">
+    <small>Legend</small>
+    <div><span class="male"></span> Male</div>
+    <div><span class="female"></span> Female</div>
+    <div><span class="root"></span> Family Root</div>
+    <div><span class="deceased"></span> Deceased (faded)</div>
+    <div>— Parent link</div>
+    <div>- - Spouse link</div>
+  </div>
+</div>
