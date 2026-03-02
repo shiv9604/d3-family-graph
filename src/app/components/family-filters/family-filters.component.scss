@@ -11,6 +11,13 @@
     justify-content: space-between;
     margin-bottom: 12px;
   }
+
+  .legends{
+    .male,.female,.family-root,.deceased{
+      width: 12px !important;
+      height: 12px !important;
+    }
+  }
 }
 button {
   margin: 2px;
