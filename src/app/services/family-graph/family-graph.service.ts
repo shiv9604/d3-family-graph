@@ -67,6 +67,7 @@ export class FamilyGraphService {
     nodeById: Map<string, FamilyNode>
   ): Set<string> {
     const descendants = new Set<string>();
+    // BFS downward through parentIds to reach the leaves
     const queue = [startId];
 
     while (queue.length > 0) {
@@ -138,6 +139,8 @@ export class FamilyGraphService {
     nodeById: Map<string, FamilyNode>
   ): Set<string> {
     const ancestors = new Set<string>();
+
+    // BFS upward through parentIds to reach the root
     const queue = [startId];
 
     while (queue.length > 0) {

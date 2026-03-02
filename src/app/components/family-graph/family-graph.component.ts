@@ -92,6 +92,7 @@ export class FamilyGraphComponent implements AfterViewInit, OnChanges,OnDestroy 
   }
 
   private setupSimulation(): void {
+    // Running outside angular zone to prevent frequent change detection during simulation
     this.zone.runOutsideAngular(() => {
       this.sim = d3.forceSimulation<FamilyNode>()
         .force('link',
@@ -128,6 +129,7 @@ export class FamilyGraphComponent implements AfterViewInit, OnChanges,OnDestroy 
       return visibleIds.has(srcId) && visibleIds.has(tgtId);
     });
 
+    // Only adding/removing changed nodes, preserves existing positions, no svg creation.
     this.drawLinks(linksToDraw);
     this.drawNodes(nodesToDraw);
 
@@ -135,6 +137,7 @@ export class FamilyGraphComponent implements AfterViewInit, OnChanges,OnDestroy 
       this.sim.nodes(nodesToDraw);
       (this.sim.force('link') as any).links(linksToDraw);
 
+      // Reducing nodes activity for filter mode.
       const alpha = reason === 'filter' ? 0.1 : 0.4;
       this.sim.alpha(alpha).restart();
       this.sim.alpha(0.4).restart();
@@ -151,6 +154,7 @@ export class FamilyGraphComponent implements AfterViewInit, OnChanges,OnDestroy 
       });
     });
 
+    // Running outside angular zone to prevent frequent change detection during simulation
     this.zone.runOutsideAngular(() => {
       this.sim.nodes(nodesToDraw);
       (this.sim.force('link') as d3.ForceLink<FamilyNode, FamilyLink>)
